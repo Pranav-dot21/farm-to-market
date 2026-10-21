@@ -1,0 +1,31 @@
+import CropResources from './CropResources';
+import UploadedPrices from './UploadedPrices';
+import {api} from '../../lib/api';
+import ReportedPrices from './ReportedPrices';
+import PriceTrendChart from './PriceTrendChart';
+import {useState,useEffect} from 'react';
+import {LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} from 'recharts';
+import {useLanguage} from '../../context/LanguageContext';
+import {useUser} from '../../context/UserContext';
+import {useCatalog,usePrices,summarize} from '../../lib/market';
+import {downloadCSV} from '../../lib/api';
+import {Card,Field,Button,Notice,Money,SampleNotice,inputClass} from './shared';
+export default function PriceDashboard(){
+ const {t,locale}=useLanguage();const [mode,setMode]=useState('');useEffect(()=>{api('/capabilities').then(d=>setMode(d.priceSource)).catch(()=>{});},[]);const {farmData}=useUser();const {crops,markets,error:catalogError,retry:retryCatalog}=useCatalog();const [crop,setCrop]=useState(farmData?.crop||'');const [market,setMarket]=useState('');const [days,setDays]=useState(30);const {prices,loading,error,retry}=usePrices(crop);
+ useEffect(()=>{if(!crop&&crops.length)setCrop(crops[0].name);if(!market&&markets.length)setMarket(markets[0].name);},[crops,markets]);
+ const [importRows,setImportRows]=useState<any[]>([]);const [importLoading,setImportLoading]=useState(false);const [importError,setImportError]=useState(false);const [importVersion,setImportVersion]=useState(0);
+ useEffect(()=>{let active=true;setImportRows([]);setImportError(false);if(mode!=='uploaded'||!crop)return;setImportLoading(true);api('/price-reports?crop='+encodeURIComponent(crop)).then(d=>{if(active)setImportRows(d.records);}).catch(()=>active&&setImportError(true)).finally(()=>active&&setImportLoading(false));return()=>{active=false;};},[crop,mode,importVersion]);
+ // Preserve market, location and variety so unrelated reports never form one trend.
+ const reportName=(r:any)=>[r.market,r.state,r.district,r.variety].filter(Boolean).join(' · ');
+ const displayPrices=mode==='uploaded'?importRows.map(r=>({...r,market:reportName(r)})):prices;
+ const displayMarkets=mode==='uploaded'?Array.from(new Set(importRows.map(reportName))).map((name,id)=>({id,name,location:''})):markets;
+ const selectedMarket=displayMarkets.some(m=>m.name===market)?market:displayMarkets[0]?.name||'';
+ const pageLoading=mode==='uploaded'?importLoading:loading;
+ const stats=summarize(displayPrices,selectedMarket);const reference=stats.history.at(-1)?.date;const cutoff=new Date((reference||new Date().toISOString().slice(0,10))+'T12:00:00');cutoff.setDate(cutoff.getDate()-days);
+ const recent=stats.history.filter(p=>new Date(p.date+'T12:00:00')>=cutoff);const chart=[...recent.map((p,i)=>({date:p.date,price:p.price,predicted:i===recent.length-1?p.price:null})),...stats.forecast.map(p=>({date:p.date,price:null,predicted:p.price}))];
+ const exportData=()=>downloadCSV('market-prices.csv',[[t('crop'),t('market'),t('harvestDate'),t('currentPrice'),t('predicted')],...stats.rows.map(p=>[p.crop,p.market,p.date,p.price,String(p.is_predicted)])]);
+ return <div className="space-y-6"><SampleNotice/><CropResources/>{mode==='uploaded'?<UploadedPrices crop={crop} onImported={names=>{if(names.length&&!names.includes(crop))setCrop(names[0]);retry();setImportVersion(v=>v+1);}}/>:mode&&<ReportedPrices crop={crop}/>} {((mode==='uploaded'?importError:error)||catalogError)&&<Notice error>{t('error')} <Button onClick={()=>{retry();retryCatalog();setImportVersion(v=>v+1);}}>{t('retry')}</Button></Notice>}<Card><div className="grid grid-cols-1 md:grid-cols-3 gap-4"><Field label={t('crop')}><select aria-label={t('crop')} className={inputClass} value={crop} onChange={e=>setCrop(e.target.value)}>{crops.map(c=><option key={c.id} value={c.name}>{t(c.name)}</option>)}</select></Field><Field label={t('market')}><select aria-label={t('market')} className={inputClass} value={selectedMarket} onChange={e=>setMarket(e.target.value)}>{displayMarkets.map(m=><option key={m.id}>{m.name}</option>)}</select></Field><Field label={t('timeRange')}><select aria-label={t('timeRange')} className={inputClass} value={days} onChange={e=>setDays(Number(e.target.value))}>{[7,30,90,180].map(d=><option key={d} value={d}>{d} {t('days')}</option>)}</select></Field></div></Card><div className="grid grid-cols-1 md:grid-cols-3 gap-4"><Card title={t('currentPrice')}><p className="text-3xl">{stats.history.length?<><Money value={stats.current}/>/kg</>:t('noData')}</p><p>{stats.change.toFixed(1)}%</p></Card>{mode!=='uploaded'&&<><Card title={t('predicted')}><p className="text-3xl">{stats.forecast.length?<><Money value={stats.peak}/>/kg</>:t('noData')}</p><p>{stats.peakDate&&new Date(stats.peakDate+'T12:00:00').toLocaleDateString(locale)}</p></Card><Card title={t('recommendation')}><p>{!stats.current||!stats.forecast.length?t('noData'):stats.peak>stats.current*1.05?t('hold'):t('sell')}</p></Card></>}</div><Card title={t('priceTrend')}>{pageLoading?<Notice>{t('loading')}</Notice>:!chart.length?<Notice>{t('noData')}</Notice>:<PriceTrendChart data={chart}/>}<Button onClick={exportData}>{t('download')}</Button></Card><Card title={t('priceData')}><div className="overflow-x-auto"><table className="w-full text-left"><thead><tr><th className="p-3">{t('date')}</th><th className="p-3">{t('currentPrice')} (₹/kg)</th><th className="p-3">{t('historical')} / {t('predicted')}</th></tr></thead><tbody>{[...recent,...stats.forecast].slice(-20).map(p=><tr key={p.date}><td className="p-3">{new Date(p.date+'T12:00:00').toLocaleDateString(locale)}</td><td className="p-3"><Money value={p.price}/></td><td className="p-3">{t(p.is_predicted?'predicted':'historical')}</td></tr>)}</tbody></table></div></Card><Card title={t('markets')}><div className="overflow-x-auto"><table className="w-full text-left"><thead><tr>{['market','location','currentPrice','predicted'].map(k=><th className="p-3" key={k}>{t(k)}</th>)}</tr></thead><tbody>{displayMarkets.map(m=>{const s=summarize(displayPrices,m.name);return <tr key={m.id}><td className="p-3">{m.name}</td><td className="p-3">{m.location}</td><td className="p-3">{s.history.length?<Money value={s.current}/>:t('noData')}</td><td className="p-3">{s.forecast.length?<Money value={s.peak}/>:t('noData')}</td></tr>;})}</tbody></table></div></Card></div>;
+}
+
+
+

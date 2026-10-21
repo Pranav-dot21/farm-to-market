@@ -1,0 +1,17 @@
+node_modules
+.venv
+.local-postgres
+.logs
+build
+**/.env
+**/.env.*
+!**/.env.example
+**/.session-secret
+**/__pycache__
+*.log
+*.dump
+backend/test_*.py
+
+.qa/
+
+outputs/

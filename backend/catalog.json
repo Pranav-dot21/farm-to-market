@@ -1,0 +1,113 @@
+{
+  "crops": [
+    "Wheat",
+    "Rice (Basmati)",
+    "Rice (Common)",
+    "Maize",
+    "Jowar",
+    "Bajra",
+    "Ragi",
+    "Bengal Gram (Chana)",
+    "Red Gram (Tur)",
+    "Green Gram (Moong)",
+    "Black Gram (Urad)",
+    "Lentil (Masur)",
+    "Groundnut",
+    "Mustard",
+    "Soybean",
+    "Sunflower",
+    "Sesame",
+    "Tomato",
+    "Onion",
+    "Potato",
+    "Brinjal",
+    "Cabbage",
+    "Cauliflower",
+    "Okra",
+    "Spinach",
+    "Carrot",
+    "Green Chilli",
+    "Ginger",
+    "Garlic",
+    "Apple",
+    "Banana",
+    "Mango",
+    "Orange",
+    "Grapes",
+    "Papaya",
+    "Pomegranate",
+    "Sugarcane",
+    "Cotton",
+    "Jute",
+    "Coconut",
+    "Turmeric",
+    "Coriander",
+    "Cumin",
+    "Black Pepper"
+  ],
+  "markets": [
+    {
+      "name": "Azadpur Mandi",
+      "location": "Delhi",
+      "lat": 28.7041,
+      "lng": 77.1025,
+      "risk": "Low"
+    },
+    {
+      "name": "Vashi Market",
+      "location": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777,
+      "risk": "Medium"
+    },
+    {
+      "name": "Koyambedu Market",
+      "location": "Chennai",
+      "lat": 13.0827,
+      "lng": 80.2707,
+      "risk": "Low"
+    },
+    {
+      "name": "Yeshwanthpur",
+      "location": "Bangalore",
+      "lat": 13.0206,
+      "lng": 77.5485,
+      "risk": "Low"
+    },
+    {
+      "name": "Bowenpally",
+      "location": "Hyderabad",
+      "lat": 17.4764,
+      "lng": 78.4716,
+      "risk": "Low"
+    },
+    {
+      "name": "Ghazipur",
+      "location": "Delhi",
+      "lat": 28.6256,
+      "lng": 77.3323,
+      "risk": "High"
+    },
+    {
+      "name": "Gultekdi",
+      "location": "Pune",
+      "lat": 18.489,
+      "lng": 73.8665,
+      "risk": "Low"
+    },
+    {
+      "name": "Keshopur",
+      "location": "Delhi",
+      "lat": 28.643,
+      "lng": 77.087,
+      "risk": "Medium"
+    },
+    {
+      "name": "Manikpool",
+      "location": "Kolkata",
+      "lat": 22.5726,
+      "lng": 88.3639,
+      "risk": "High"
+    }
+  ]
+}

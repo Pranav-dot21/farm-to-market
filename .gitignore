@@ -1,0 +1,25 @@
+node_modules/
+.venv/
+.local-postgres/
+build/
+backend/.env
+backend/.session-secret
+__pycache__/
+*.log
+.logs/
+
+.vercel
+.env*
+
+.vercel/
+.env*
+!.env.example
+
+.qa/
+
+# Local backups and generated working files
+*.dump
+*.backup
+*.pem
+*.key
+outputs/**/rows.json

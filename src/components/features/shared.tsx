@@ -1,0 +1,13 @@
+import {api} from '../../lib/api';
+import { ReactNode,useEffect,useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { Coordinates,mapURL } from '../../lib/market';
+export const inputClass='w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white';
+export function Card({children,title}:{children:ReactNode;title?:string}){return <section className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white">{title&&<h3 className="text-xl font-bold mb-4">{title}</h3>}{children}</section>;}
+export function Button({children,...props}:React.ButtonHTMLAttributes<HTMLButtonElement>){return <button type="button" {...props} className={'px-4 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold disabled:opacity-50 '+(props.className||'')}>{children}</button>;}
+export function Notice({children,error=false}:{children:ReactNode;error?:boolean}){return <p role={error?'alert':'status'} className={'rounded-lg p-4 text-sm '+(error?'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400':'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400')}>{children}</p>;}
+export function SampleNotice(){const {t}=useLanguage();const [source,setSource]=useState('');useEffect(()=>{api('/capabilities').then(d=>setSource(d.priceSource)).catch(()=>setSource('unavailable'));},[]);return <Notice>{t(!source?'loading':source==='uploaded'?'publishedNote':source==='sample'?'sample':source==='live'?'feedLimit':'liveUnavailable')}</Notice>;}
+export function Field({label,children}:{label:string;children:ReactNode}){return <label className="block space-y-2"><span className="text-sm text-gray-700 dark:text-gray-300">{label}</span>{children}</label>;}
+export function MapView({coords,satellite=false,title,place}:{coords:Coordinates;satellite?:boolean;title:string;place?:string}){const {t}=useLanguage();return <div className="space-y-3"><iframe title={title} src={mapURL(coords,satellite,place)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full rounded-xl border" style={{height:350}} allowFullScreen/><a className="text-green-600 underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place||coords.lat+','+coords.lng)}`} target="_blank" rel="noopener noreferrer">{t('openMap')}</a></div>;}
+export function Money({value}:{value:number}){const {locale}=useLanguage();return <>{new Intl.NumberFormat(locale,{style:'currency',currency:'INR',maximumFractionDigits:2}).format(value)}</>;}
+

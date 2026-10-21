@@ -1,0 +1,63 @@
+﻿crop,market,state,district,variety,date,price_per_quintal,source_url,original_commodity,original_market,original_unit
+Groundnut,Dharashiv,Maharashtra,,भुईमुग शेंग (सुकी) / लोकल,2026-10-04,5500.0,https://www.msamb.com/Sakal.aspx,भुईमुग शेंग (सुकी),धाराशिव,क्विंटल
+Pomegranate,Akluj,Maharashtra,,डाळींब / ---,2026-10-04,18100.0,https://www.msamb.com/Sakal.aspx,डाळींब,अकलुज,क्विंटल
+Pomegranate,Dharashiv,Maharashtra,,डाळींब / गणेश,2026-10-04,8050.0,https://www.msamb.com/Sakal.aspx,डाळींब,धाराशिव,क्विंटल
+Pomegranate,Chhatrapati Sambhajinagar,Maharashtra,,डाळींब / ---,2026-10-04,7450.0,https://www.msamb.com/Sakal.aspx,डाळींब,छत्रपती संभाजीनगर,क्विंटल
+Papaya,Chhatrapati Sambhajinagar,Maharashtra,,पपई / ---,2026-10-04,2000.0,https://www.msamb.com/Sakal.aspx,पपई,छत्रपती संभाजीनगर,क्विंटल
+Apple,Chhatrapati Sambhajinagar,Maharashtra,,सफरचंद / ---,2026-10-04,9250.0,https://www.msamb.com/Sakal.aspx,सफरचंद,छत्रपती संभाजीनगर,क्विंटल
+Orange,Chhatrapati Sambhajinagar,Maharashtra,,संत्री / ---,2026-10-04,3500.0,https://www.msamb.com/Sakal.aspx,संत्री,छत्रपती संभाजीनगर,क्विंटल
+Ginger,Dharashiv,Maharashtra,,आले / ---,2026-10-04,6000.0,https://www.msamb.com/Sakal.aspx,आले,धाराशिव,क्विंटल
+Ginger,Chhatrapati Sambhajinagar,Maharashtra,,आले / ---,2026-10-04,6000.0,https://www.msamb.com/Sakal.aspx,आले,छत्रपती संभाजीनगर,क्विंटल
+Ginger,Satara,Maharashtra,,आले / ---,2026-10-04,8500.0,https://www.msamb.com/Sakal.aspx,आले,सातारा,क्विंटल
+Potato,Akluj,Maharashtra,,बटाटा / ---,2026-10-04,1300.0,https://www.msamb.com/Sakal.aspx,बटाटा,अकलुज,क्विंटल
+Potato,Chhatrapati Sambhajinagar,Maharashtra,,बटाटा / ---,2026-10-04,850.0,https://www.msamb.com/Sakal.aspx,बटाटा,छत्रपती संभाजीनगर,क्विंटल
+Potato,Satara,Maharashtra,,बटाटा / ---,2026-10-04,1200.0,https://www.msamb.com/Sakal.aspx,बटाटा,सातारा,क्विंटल
+Okra,Akluj,Maharashtra,,भेडी / लोकल,2026-10-04,4000.0,https://www.msamb.com/Sakal.aspx,भेडी,अकलुज,क्विंटल
+Okra,Dharashiv,Maharashtra,,भेडी / ---,2026-10-04,3300.0,https://www.msamb.com/Sakal.aspx,भेडी,धाराशिव,क्विंटल
+Okra,Chhatrapati Sambhajinagar,Maharashtra,,भेडी / ---,2026-10-04,3000.0,https://www.msamb.com/Sakal.aspx,भेडी,छत्रपती संभाजीनगर,क्विंटल
+Okra,Panvel,Maharashtra,,भेडी / नं. १,2026-10-04,3750.0,https://www.msamb.com/Sakal.aspx,भेडी,पनवेल,क्विंटल
+Okra,Satara,Maharashtra,,भेडी / ---,2026-10-04,4000.0,https://www.msamb.com/Sakal.aspx,भेडी,सातारा,क्विंटल
+Cauliflower,Akluj,Maharashtra,,फ्लॉवर / हायब्रीड,2026-10-04,1500.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,अकलुज,क्विंटल
+Cauliflower,Kolhapur,Maharashtra,,फ्लॉवर / ---,2026-10-04,1000.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,कोल्हापूर,क्विंटल
+Cauliflower,Dharashiv,Maharashtra,,फ्लॉवर / ---,2026-10-04,2350.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,धाराशिव,क्विंटल
+Cauliflower,Chhatrapati Sambhajinagar,Maharashtra,,फ्लॉवर / ---,2026-10-04,1600.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,छत्रपती संभाजीनगर,क्विंटल
+Cauliflower,Satara,Maharashtra,,फ्लॉवर / ---,2026-10-04,1750.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,सातारा,क्विंटल
+Carrot,Akluj,Maharashtra,,गाजर / लोकल,2026-10-04,3200.0,https://www.msamb.com/Sakal.aspx,गाजर,अकलुज,क्विंटल
+Carrot,Chhatrapati Sambhajinagar,Maharashtra,,गाजर / ---,2026-10-04,1400.0,https://www.msamb.com/Sakal.aspx,गाजर,छत्रपती संभाजीनगर,क्विंटल
+Carrot,Satara,Maharashtra,,गाजर / ---,2026-10-04,2500.0,https://www.msamb.com/Sakal.aspx,गाजर,सातारा,क्विंटल
+Onion,Akluj,Maharashtra,,कांदा / ---,2026-10-04,3600.0,https://www.msamb.com/Sakal.aspx,कांदा,अकलुज,क्विंटल
+Onion,Dharashiv,Maharashtra,,कांदा / लाल,2026-10-04,3100.0,https://www.msamb.com/Sakal.aspx,कांदा,धाराशिव,क्विंटल
+Onion,Chhatrapati Sambhajinagar,Maharashtra,,कांदा / ---,2026-10-04,3050.0,https://www.msamb.com/Sakal.aspx,कांदा,छत्रपती संभाजीनगर,क्विंटल
+Onion,Satara,Maharashtra,,कांदा / ---,2026-10-04,3400.0,https://www.msamb.com/Sakal.aspx,कांदा,सातारा,क्विंटल
+Cabbage,Akluj,Maharashtra,,कोबी / लोकल,2026-10-04,700.0,https://www.msamb.com/Sakal.aspx,कोबी,अकलुज,क्विंटल
+Cabbage,Kolhapur,Maharashtra,,कोबी / ----,2026-10-04,800.0,https://www.msamb.com/Sakal.aspx,कोबी,कोल्हापूर,क्विंटल
+Cabbage,Dharashiv,Maharashtra,,कोबी / हायब्रीड,2026-10-04,850.0,https://www.msamb.com/Sakal.aspx,कोबी,धाराशिव,क्विंटल
+Cabbage,Chhatrapati Sambhajinagar,Maharashtra,,कोबी / ----,2026-10-04,650.0,https://www.msamb.com/Sakal.aspx,कोबी,छत्रपती संभाजीनगर,क्विंटल
+Cabbage,Satara,Maharashtra,,कोबी / ----,2026-10-04,750.0,https://www.msamb.com/Sakal.aspx,कोबी,सातारा,क्विंटल
+Garlic,Chhatrapati Sambhajinagar,Maharashtra,,लसूण / ---,2026-10-04,16500.0,https://www.msamb.com/Sakal.aspx,लसूण,छत्रपती संभाजीनगर,क्विंटल
+Tomato,Akluj,Maharashtra,,टोमॅटो / लोकल,2026-10-04,1500.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,अकलुज,क्विंटल
+Tomato,Kolhapur,Maharashtra,,टोमॅटो / ---,2026-10-04,1500.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,कोल्हापूर,क्विंटल
+Tomato,Dharashiv,Maharashtra,,टोमॅटो / वैशाली,2026-10-04,1500.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,धाराशिव,क्विंटल
+Tomato,Chhatrapati Sambhajinagar,Maharashtra,,टोमॅटो / ---,2026-10-04,1050.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,छत्रपती संभाजीनगर,क्विंटल
+Tomato,Satara,Maharashtra,,टोमॅटो / ---,2026-10-04,1250.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,सातारा,क्विंटल
+Brinjal,Akluj,Maharashtra,,वांगी / लोकल,2026-10-04,2500.0,https://www.msamb.com/Sakal.aspx,वांगी,अकलुज,क्विंटल
+Brinjal,Kolhapur,Maharashtra,,वांगी / ---,2026-10-04,2000.0,https://www.msamb.com/Sakal.aspx,वांगी,कोल्हापूर,क्विंटल
+Brinjal,Dharashiv,Maharashtra,,वांगी / ---,2026-10-04,2300.0,https://www.msamb.com/Sakal.aspx,वांगी,धाराशिव,क्विंटल
+Brinjal,Chhatrapati Sambhajinagar,Maharashtra,,वांगी / ---,2026-10-04,1250.0,https://www.msamb.com/Sakal.aspx,वांगी,छत्रपती संभाजीनगर,क्विंटल
+Brinjal,Satara,Maharashtra,,वांगी / ---,2026-10-04,2500.0,https://www.msamb.com/Sakal.aspx,वांगी,सातारा,क्विंटल
+Garlic,Akluj,Maharashtra,,लसूण (सुका) / लोकल,2026-10-04,12000.0,https://www.msamb.com/Sakal.aspx,लसूण (सुका),अकलुज,क्विंटल
+Garlic,Dharashiv,Maharashtra,,लसूण (सुका) / लोकल,2026-10-04,6750.0,https://www.msamb.com/Sakal.aspx,लसूण (सुका),धाराशिव,क्विंटल
+Garlic,Satara,Maharashtra,,लसूण (सुका) / ---,2026-10-04,6500.0,https://www.msamb.com/Sakal.aspx,लसूण (सुका),सातारा,क्विंटल
+Green Chilli,Akluj,Maharashtra,,मिरची (हिरवी) / लोकल,2026-10-04,3800.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),अकलुज,क्विंटल
+Green Chilli,Kolhapur,Maharashtra,,मिरची (हिरवी) / ---,2026-10-04,3500.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),कोल्हापूर,क्विंटल
+Green Chilli,Dharashiv,Maharashtra,,मिरची (हिरवी) / लोकल,2026-10-04,3000.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),धाराशिव,क्विंटल
+Green Chilli,Chhatrapati Sambhajinagar,Maharashtra,,मिरची (हिरवी) / ---,2026-10-04,5500.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),छत्रपती संभाजीनगर,क्विंटल
+Green Chilli,Satara,Maharashtra,,मिरची (हिरवी) / ---,2026-10-04,3000.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),सातारा,क्विंटल
+Ginger,Ratnagiri,Maharashtra,,आले / नं. २,2026-10-05,6500.0,https://www.msamb.com/Sakal.aspx,आले,रत्नागिरी,क्विंटल
+Okra,Ratnagiri,Maharashtra,,भेडी / नं. २,2026-10-05,3700.0,https://www.msamb.com/Sakal.aspx,भेडी,रत्नागिरी,क्विंटल
+Cauliflower,Ratnagiri,Maharashtra,,फ्लॉवर / नं. १,2026-10-05,2800.0,https://www.msamb.com/Sakal.aspx,फ्लॉवर,रत्नागिरी,क्विंटल
+Carrot,Ratnagiri,Maharashtra,,गाजर / नं. २,2026-10-05,3700.0,https://www.msamb.com/Sakal.aspx,गाजर,रत्नागिरी,क्विंटल
+Cabbage,Ratnagiri,Maharashtra,,कोबी / नं. २,2026-10-05,1000.0,https://www.msamb.com/Sakal.aspx,कोबी,रत्नागिरी,क्विंटल
+Tomato,Ratnagiri,Maharashtra,,टोमॅटो / नं. १,2026-10-05,1500.0,https://www.msamb.com/Sakal.aspx,टोमॅटो,रत्नागिरी,क्विंटल
+Brinjal,Ratnagiri,Maharashtra,,वांगी / नं. ३,2026-10-05,1000.0,https://www.msamb.com/Sakal.aspx,वांगी,रत्नागिरी,क्विंटल
+Green Chilli,Ratnagiri,Maharashtra,,मिरची (हिरवी) / लोकल,2026-10-05,3000.0,https://www.msamb.com/Sakal.aspx,मिरची (हिरवी),रत्नागिरी,क्विंटल

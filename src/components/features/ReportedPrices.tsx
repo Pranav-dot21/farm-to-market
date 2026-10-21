@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react';
+import {api} from '../../lib/api';
+import {useLanguage} from '../../context/LanguageContext';
+import {Card,Notice,Button,Money} from './shared';
+export default function ReportedPrices({crop}:{crop:string}){
+ const {t,locale}=useLanguage();const [data,setData]=useState<any>(null);const [error,setError]=useState(false);const [loading,setLoading]=useState(false);const [version,setVersion]=useState(0);
+ useEffect(()=>{let active=true;setData(null);setError(false);if(!crop)return;setLoading(true);api('/live-prices?crop='+encodeURIComponent(crop)).then(d=>active&&setData(d)).catch(()=>active&&setError(true)).finally(()=>active&&setLoading(false));return()=>{active=false;};},[crop,version]);
+ return <Card title={t('reportedPrices')}><Notice>{t('feedLimit')}</Notice>{loading?<Notice>{t('loading')}</Notice>:error?<Notice error>{t('liveUnavailable')}</Notice>:!data?.records?.length?<Notice>{t('noData')}</Notice>:<><p className="my-3">{data.source} · {data.latestDate} · ₹/kg</p><div className="overflow-x-auto max-h-96"><table className="w-full text-left"><thead><tr>{['market','location','variety','date','currentPrice'].map(k=><th key={k} className="p-3">{t(k)}</th>)}</tr></thead><tbody>{data.records.map((r:any,i:number)=><tr key={i}><td className="p-3">{r.market}</td><td className="p-3">{r.district}, {r.state}</td><td className="p-3">{r.variety}</td><td className="p-3">{new Date(r.date+'T12:00:00').toLocaleDateString(locale)}{r.stale&&<span className="block text-amber-700">{t('stalePrice')}</span>}</td><td className="p-3"><Money value={r.price}/></td></tr>)}</tbody></table></div></>}<Button className="mt-3" onClick={()=>setVersion(v=>v+1)}>{t('retry')}</Button><a className="ml-4 underline" href="https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi" target="_blank" rel="noopener noreferrer">data.gov.in</a></Card>;
+}
